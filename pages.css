@@ -1,0 +1,94 @@
+/* level, subject and activity pages — builds on site.css */
+.links a[aria-current]{text-decoration:underline;text-decoration-color:var(--c,var(--navy));text-decoration-thickness:3px;text-underline-offset:7px}
+
+/* sub-pages: solid nav so it never tints over the coloured band */
+.nav,.nav.scrolled{background:var(--cream)}
+
+/* coloured band under the nav, in the level's colour */
+.band{background:linear-gradient(160deg,var(--c),var(--c2));color:#fff;padding:56px 0 48px}
+.band h1{color:#fff;font-size:clamp(34px,4vw,52px);letter-spacing:-.03em}
+.band p{color:rgba(255,255,255,.85);margin-top:8px;font-size:18px}
+.crumbs{font-size:15px;font-weight:700;margin-bottom:14px;color:rgba(255,255,255,.8)}
+.crumbs a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.count{font-size:15.5px!important}
+
+/* level page: subject cards */
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:48px 0 88px}
+.scard{display:flex;flex-direction:column;background:#fff;border-radius:var(--r);overflow:hidden;transition:box-shadow .3s}
+.scard:hover{box-shadow:0 16px 36px rgba(20,33,61,.1)}
+.scard .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.scard .thumbs span{display:block;aspect-ratio:4/3;background:#FBF9F2;padding:8px;overflow:hidden}
+.scard .thumbs img{display:block;width:100%;height:100%;object-fit:contain}
+.scard .body{padding:18px 20px 20px}
+.scard h2{font-size:21px}
+.scard p{color:var(--muted);font-size:15.5px;margin-top:2px}
+.scard small{display:block;margin-top:12px;font-weight:700;color:var(--c);font-size:15px}
+
+/* subject page */
+.subj{display:grid;grid-template-columns:240px 1fr;gap:48px;padding-top:40px;padding-bottom:88px;align-items:start}
+.toc{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto}
+.toc b{display:block;font:600 13px Lexend;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 0 10px 16px}
+.toc a{display:block;padding:7px 12px 7px 16px;font-size:15px;line-height:1.35;color:var(--body);transition:color .2s}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:700}
+.jump{display:none}
+.topic{scroll-margin-top:90px;padding-bottom:40px}
+.topic+.topic{padding-top:40px}
+.topic>h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:6px}
+.group{margin-top:22px}
+.group h3{font:700 14px "Atkinson Hyperlegible";letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:12px 14px;min-height:76px;transition:box-shadow .3s}
+.item:hover{box-shadow:0 12px 28px rgba(20,33,61,.1)}
+.thumb{flex:none;display:grid;place-items:center;width:58px;height:50px;border-radius:8px;background:#FBF9F2;overflow:hidden}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.thumb.none{background:var(--c);color:#fff;font:400 18px "Krona One"}
+.item .txt{min-width:0;flex:1}
+.item b{display:block;font-weight:700;color:var(--ink);font-size:16px;line-height:1.3}
+.item small{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin-top:2px}
+.item em{display:block;font-style:normal;font-size:12.5px;color:var(--maroon);font-weight:700;margin-top:3px}
+.item .kind{flex:none;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.locked{background:#fff;border-radius:var(--r);padding:48px;text-align:center}
+.locked h2{font-size:26px;margin-bottom:8px}.locked p{color:var(--muted);margin-bottom:22px}
+
+/* activity player */
+.play{padding-top:36px;padding-bottom:88px}
+.play h1{font-size:clamp(28px,3vw,40px);margin:6px 0 18px}
+.play .crumbs{color:var(--muted)}.play .crumbs a{color:var(--maroon)}
+.player{border-radius:16px;overflow:hidden;background:#12263D;box-shadow:0 24px 60px rgba(10,20,50,.25)}
+.pbar{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;color:#fff;font-size:15px}
+.pbar .t{margin-right:auto;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbtn{height:36px;padding:0 14px;border-radius:8px;background:none;color:#fff;font:700 14px "Atkinson Hyperlegible",Arial;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}
+.pbtn:hover{background:rgba(255,255,255,.1)}
+.screen{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;color:#fff;padding:24px;
+  background:#1B3A5C radial-gradient(circle,rgba(255,255,255,.07) 1.5px,transparent 2px) 0 0/24px 24px}
+.screen img{display:block;margin:0 auto 18px;height:110px;width:auto;max-width:200px;object-fit:contain;margin-bottom:18px;border-radius:8px;background:#fff;padding:8px}
+.screen h2{color:#fff;font:400 clamp(20px,2.6vw,30px)/1.3 "Krona One",Arial}
+.screen p{color:#C7D3E2;margin-top:8px}
+:fullscreen .screen{aspect-ratio:auto;height:calc(100% - 56px)}
+.more{margin-top:40px}
+.more h2{font-size:22px;margin-bottom:14px}
+
+@media (max-width:1100px){.items{grid-template-columns:repeat(2,1fr)}.subjects{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:960px){
+  .band{padding:40px 0 36px}
+  .subj{grid-template-columns:1fr;gap:20px;padding-top:24px}
+  .toc{display:none}
+  .jump{display:block;width:100%;height:48px;padding:0 14px;border-radius:10px;background:#fff;font:700 16px "Atkinson Hyperlegible";color:var(--ink)}
+  .items,.subjects{grid-template-columns:1fr}
+  .subjects{padding:28px 0 64px}
+  .locked{padding:32px 20px}
+  .pbar .hide-sm{display:none}
+}
+
+/* released SOL tests: subjects down the side, grade tabs across the top */
+.rside a{cursor:pointer}
+.subj>main{min-width:0}
+.rtabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:28px}
+.rtabs::-webkit-scrollbar{display:none}
+.rtabs button{flex:none;cursor:pointer;padding:12px 18px 11px;border-radius:10px 10px 0 0;background:#E9E4D0;color:var(--body);font:600 15.5px Lexend,Arial;transition:background .2s,color .2s}
+.rtabs button:hover{background:#DED7BE;color:var(--ink)}
+.rtabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.rtabs button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.rpanel>h2{font-size:clamp(24px,2.4vw,30px);margin-bottom:4px}
+@media (max-width:960px){.rtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px 22px;padding:0 18px}.rtabs button{padding:11px 14px 10px;font-size:14.5px}}

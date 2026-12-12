@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virginia Studies – SOLpass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Krona+One&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="wave" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V5C1270 5 1185 46 960 46H0Z" fill="#415583"/></svg>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="util" aria-label="Account">
+      <a href="/login/">Log In</a><a href="/subscribe.php">Subscribe</a><a href="/contact.php">Contact</a><a href="index.html">Home</a>
+    </nav>
+    <div class="bar">
+      <a class="logo" href="index.html" aria-label="SOLpass home"><b>S</b><b>O</b><b>L</b><span>pass</span></a>
+      <button class="burger" aria-expanded="false" aria-controls="side">Menu</button>
+      <ul class="tabs">
+        <li><a href="/elementary.php" aria-current="page" style="--c:var(--el);--d:var(--el-d)">Elementary<span> School</span></a></li>
+        <li><a href="/middle.php" style="--c:var(--mi);--d:var(--mi-d)">Middle<span> School</span></a></li>
+        <li><a href="/high.php" style="--c:var(--hi);--d:var(--hi-d)">High<span> School</span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="wrap cols">
+  <aside class="side" id="side">
+    <nav aria-label="Quick links">
+      <a href="/contact.php">Contact Us</a>
+      <a href="/subscribe.php">Subscribe</a>
+      <a href="/login/">Log In</a>
+      <a class="gap" href="/released.php">Released SOL Tests</a>
+    </nav>
+  </aside>
+
+  <main id="content">
+    <p class="crumbs"><a class="link" href="/elementary.php">Elementary School</a> › <a class="link" href="/va.php">Virginia Studies</a></p>
+    <h1>Representative Government – Walk the Plank</h1>
+
+    <!-- The existing game loads here unchanged: the iframe points at the game's current framepage.php -->
+    <div class="player" id="player">
+      <div class="pbar">
+        <span class="t">Walk the Plank</span>
+        <a class="pbtn" href="/z-site/va/Games/vs3-plank/framepage.php" target="_blank" rel="noopener">New tab</a>
+        <button class="pbtn" id="fs">Full screen</button>
+      </div>
+      <div class="screen">
+        <div class="ph"><h2>Walk the Plank</h2><p>Representative Government</p></div>
+        <!-- <iframe src="/z-site/va/Games/vs3-plank/framepage.php" title="Walk the Plank" allowfullscreen></iframe> -->
+      </div>
+    </div>
+    <div class="pnav">
+      <a class="btn" href="#">← Why Jamestown? Millionaire Game</a>
+      <a class="btn" href="#">Representative Democracy Mini-quiz →</a>
+    </div>
+
+    <section class="topic">
+      <h2>Virginia Studies</h2>
+      <ol>
+        <li><a href="/z-site/va/2023Standards/vs3-2023.php">Study Guide <small>2023 standards</small></a></li>
+        <li><a href="#">Jamestown <small>Columns</small></a></li>
+        <li><a href="#">Jamestown Settlement <small>Crossword</small></a></li>
+        <li><a href="#">The Colony Grows <small>Fill-in-the-Blanks</small></a></li>
+        <li><a href="#">Jamestown <small>Quizbot</small></a></li>
+        <li><a href="#">Location is Everything <small>Questions!! Game</small></a></li>
+        <li><a href="#">Why Jamestown? <small>Millionaire Game</small></a></li>
+        <li><a href="#" aria-current="page">Representative Government <small>Walk the Plank</small></a></li>
+        <li><a href="#">Representative Democracy <small>Mini-quiz</small></a></li>
+        <li><a href="#">Jamestown Settlement <small>Quiz</small></a></li>
+        <li><a href="#">1607: Voyage to Jamestown <small>Video</small></a></li>
+        <li><a href="#">Captain John Smith <small>Video</small></a></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <nav class="f-links" aria-label="Footer">
+      <a class="link" href="/elementary.php">Elementary School</a><a class="link" href="/middle.php">Middle School</a><a class="link" href="/subscribe.php">Subscribe</a><a class="link" href="/contact.php">Contact Us</a>
+    </nav>
+    <div class="f-bot">
+      <strong>© 2025 SOLpass.org</strong>
+      <span><a class="link" href="/tertiary/tos/">Terms of Service</a> &nbsp;|&nbsp; <a class="link" href="/tertiary/tos/">Privacy Policy</a></span>
+      <span class="credit">Site design by Koundinya Namuduri</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const b = document.querySelector('.burger'), s = document.getElementById('side');
+b.onclick = () => { const o = s.classList.toggle('open'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Close' : 'Menu'; };
+const p = document.getElementById('player');
+document.getElementById('fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : p.requestFullscreen();
+</script>
+</body>
+</html>

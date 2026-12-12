@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>U.S. History from 1865 – SOLpass</title>
+<meta name="theme-color" content="#415583">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Krona+One&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="SOLpass home"><b>S</b><b>O</b><b>L</b><span>pass</span></a>
+    <nav class="links" aria-label="Main"><span class="hl" aria-hidden="true"></span><a href="elementary.html" style="--c:var(--el)"><i style="background:var(--el)"></i>Elementary School</a><a href="middle.html" aria-current=page style="--c:var(--mi)"><i style="background:var(--mi)"></i>Middle School</a><a href="high.html" style="--c:var(--hi)"><i style="background:var(--hi)"></i>High School</a><a href="released.html">Released SOL Tests</a><a href="https://www.solpass.org/contact.php">Contact Us</a></nav>
+    <div class="actions"><a class="btn b-ghost" href="https://www.solpass.org/login/">Log In</a><a class="btn b-navy" href="https://www.solpass.org/subscribe.php">Subscribe</a></div>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <div class="sheet"><a href="elementary.html" style="--c:var(--el)"><i style="background:var(--el)"></i>Elementary School</a><a href="middle.html" aria-current=page style="--c:var(--mi)"><i style="background:var(--mi)"></i>Middle School</a><a href="high.html" style="--c:var(--hi)"><i style="background:var(--hi)"></i>High School</a><a href="released.html">Released SOL Tests</a><a href="https://www.solpass.org/contact.php">Contact Us</a><a href="https://www.solpass.org/login/">Log In</a><a class="btn b-navy" href="https://www.solpass.org/subscribe.php">Subscribe</a></div>
+  </div>
+</header>
+<div class="band" style="--c:var(--mi);--c2:var(--mi2)"><div class="wrap"><p class="crumbs"><a href="middle.html">Middle School</a></p><h1>U.S. History from 1865</h1><p>Grade 6 or 7</p><p class="count"></p></div></div><div class="wrap subj" style="--c:var(--mi)"><div class="locked"><h2>Activities will be here</h2><p>This subject's activities are only listed for logged-in schools on solpass.org.</p>
+<a class="btn b-navy" href="https://www.solpass.org/login/">Log In</a></div></div>
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <a class="logo" href="index.html"><b>S</b><b>O</b><b>L</b><span>pass</span></a>
+      <nav class="f-links" aria-label="Footer"><a href="elementary.html">Elementary School</a><a href="middle.html">Middle School</a><a href="high.html">High School</a><a href="released.html">Released SOL Tests</a><a href="https://www.solpass.org/subscribe.php">Subscribe</a><a href="https://www.solpass.org/contact.php">Contact Us</a></nav>
+    </div>
+    <div class="f-bot">
+      <span><strong>© 2025 SOLpass.org</strong> &nbsp;·&nbsp; <a href="https://www.solpass.org/tertiary/tos/">Terms of Service</a> &nbsp;·&nbsp; <a href="https://www.solpass.org/tertiary/tos/">Privacy Policy</a></span>
+      <span>Site design by Koundinya Namuduri</span>
+    </div>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.toc a')], jump = document.querySelector('.jump');
+  if (jump) jump.onchange = () => document.getElementById(jump.value).scrollIntoView({behavior: 'smooth'});
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) {
+    links.forEach(a => a.classList.toggle('on', a.hash === '#' + x.target.id));
+    if (jump) jump.value = x.target.id; } }), {rootMargin: '-30% 0px -60% 0px'});
+  document.querySelectorAll('.topic').forEach(s => io.observe(s));
+})();
+</script>
+</body>
+</html>

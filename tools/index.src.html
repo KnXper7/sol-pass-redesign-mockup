@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLpass</title>
+<meta name="description" content="Virginia's Leader in SOL Science and Social Studies Practice and Review for Elementary and Middle School">
+<meta name="theme-color" content="#415583">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Krona+One&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!--#nav-->
+
+<div class="hero">
+  <div>
+    <h1>Virginia's Leader in SOL Science and Social Studies Practice and Review</h1>
+    <p class="lead">If you are looking for help preparing yourself, your students, or your children for the Virginia Standards of Learning tests in elementary or middle school, you have come to the right place. Over half of the elementary and middle schools in Virginia subscribe to SOLpass.</p>
+    <div class="row">
+      <a class="btn b-white" href="#subjects">Choose Your Subject <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn b-line" href="https://www.solpass.org/login/">Log In</a>
+    </div>
+    <p class="note">If you are not sure if your school subscribes, <a href="mailto:maria@solpass.org?subject=Does%20my%20school%20subscribe%3F">email us</a> and include the name of your school or your child's school. If you have a child in a school that does not subscribe, you can purchase a family account for the year for only $15 <a href="https://www.solpass.org/subscribe.php">here</a>.</p>
+  </div>
+  <div class="stage">
+    <div class="quiz" id="quiz" aria-hidden="true">
+      <div class="q-top"><strong id="qTag">Science 4–5</strong><span id="qNum">Question 3 of 10</span></div>
+      <div class="bar"><i id="qBar"></i></div>
+      <div class="q-body" id="qBody"></div>
+      <div class="toast" id="toast">Correct!</div>
+    </div>
+  </div>
+</div>
+
+<section id="subjects">
+  <div class="wrap">
+    <div class="head" data-r><h2>Choose Your Subject</h2></div>
+    <div class="seg" role="tablist" data-r>
+      <span class="pill" aria-hidden="true"></span>
+      <button role="tab" aria-selected="true" data-c="var(--el)">Elementary School</button>
+      <button role="tab" aria-selected="false" data-c="var(--mi)">Middle School</button>
+      <button role="tab" aria-selected="false" data-c="var(--hi)">High School</button>
+    </div>
+    <div class="panel-wrap"><div class="grid" id="grid"></div></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat" data-r><b>Over half</b><span>of the elementary and middle schools in Virginia subscribe to SOLpass</span></div>
+      <div class="stat" data-r><b>Science</b><span>2018 standards, in effect since the 2022-23 school year</span></div>
+      <div class="stat" data-r><b>Math</b><span>New standards implemented in the 2023-24 school year</span></div>
+      <div class="stat" data-r><b>$15</b><span>a family account for the year</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="statement" id="statement">
+  <p id="lit">Solpass activities are intended to supplement, not replace, solid classroom instruction by providing review of the specific concepts and information that the students are likely to encounter in the classroom and on the SOL end-of-year tests.</p>
+</div>
+
+<section id="updates">
+  <div class="wrap">
+    <div class="updates">
+      <article class="up" data-r style="--c:var(--el)"><h3>New Social Studies standards to be implemented in 2025-26.</h3><p>All SOLpass Social Studies activities will be updated to the new standards in the summer of 2025.</p></article>
+      <article class="up" data-r style="--c:var(--mi)"><h3>New Math Standards implemented in the 2023-24 school year.</h3><p>In 2023 the Virginia Department of Education (VDOE) adopted new standards in math. All SOLpass activities have been updated to reflect these standards.</p></article>
+      <article class="up" data-r style="--c:var(--hi)"><h3>New Science Standards implemented in the 2022-23 school year.</h3><p>In 2018, the Virginia Department of Education (VDOE) adopted new standards in science. All SOLpass activities have been updated to reflect these standards.</p></article>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="cta" data-r>
+    <div><h2>Does my school subscribe?</h2><p>Email us and include the name of your school or your child's school. We will send you the login information.</p></div>
+    <div class="row">
+      <a class="btn b-white" href="mailto:maria@solpass.org?subject=Does%20my%20school%20subscribe%3F">Email us</a>
+      <a class="btn b-line" href="https://www.solpass.org/subscribe.php">Subscribe – $15</a>
+    </div>
+  </div>
+</div>
+
+<!--#footer-->
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* level switcher — subjects exactly as listed on solpass.org */
+const LEVELS = [
+  { c: 'var(--el)', items: [['Social Studies','Grade 3','ss3.html'],['Virginia Studies','Grade 4 or 5','va.html'],['U.S. History to 1865','Grade 5 or 6','us1.html'],['Science 3','Grade 3','science3.html'],['Science 4 - 5','2018 standards','science4-5.html'],['Science 6','2018 standards','science6.html'],['Math','Grades 3 - 6','math.html'],['Reading','Grades 3 - 5','reading-es.html'],['Released SOL Tests','All Subjects','released.html']] },
+  { c: 'var(--mi)', items: [['U.S. History to 1865','Grade 5 or 6','us1.html'],['U.S. History from 1865','Grade 6 or 7','us2.html'],['Civics & Economics','Grade 7 or 8','ce.html'],['Science 6','2018 standards','science6.html'],['Life Science 7','2018 standards','science7.html'],['Physical Science 8','2018 standards','science8.html'],['Reading','Grades 6 - 8','reading-ms.html'],['Math','Grades 6 - 8','math-ms.html'],['Released SOL Tests','All Subjects','released.html']] },
+  { c: 'var(--hi)', items: [['Biology','SOL Review','high.html'],['Earth Science','Released SOL Tests','high.html'],['Chemistry','Released SOL Tests','high.html'],['World Geography','Released SOL Tests','high.html'],['World History I & II','Released SOL Tests','high.html'],['VA & U.S. History','Released SOL Tests','high.html'],['Algebra I & II','Released SOL Tests','high.html'],['Geometry','Released SOL Tests','high.html'],['Reading & Writing','Released SOL Tests','high.html']] }
+];
+const seg = $('.seg'), pill = $('.pill', seg), btns = $$('button', seg), grid = $('#grid'), pw = $('.panel-wrap');
+const arrow = '<svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function movePill(b) { pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft - 6}px)`; pill.style.left = '6px'; pill.style.setProperty('--pc', b.dataset.c); }
+function show(i, animate = true) {
+  btns.forEach((b, j) => b.setAttribute('aria-selected', i === j)); movePill(btns[i]);
+  const from = pw.offsetHeight;
+  grid.innerHTML = LEVELS[i].items.map(([t, s, h]) => `<a class="tile" href="${h}" style="--c:${LEVELS[i].c}"><span class="ic"></span><div><h4>${t}</h4><small>${s}</small></div>${arrow}</a>`).join('');
+  if (animate && !reduce) { pw.style.height = from + 'px'; requestAnimationFrame(() => { pw.style.height = grid.offsetHeight + 'px'; }); setTimeout(() => pw.style.height = '', 600); }
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('.tile', grid).forEach(t => t.classList.add('in'))));
+}
+btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
+show(0, false); addEventListener('resize', () => movePill($('[aria-selected=true]', seg)));
+document.fonts && document.fonts.ready.then(() => movePill($('[aria-selected=true]', seg)));
+
+/* hero quiz: auto-plays */
+const Q = [
+  { tag: 'Science 4–5', q: 'Which of these is a producer in a food chain?', o: ['Hawk', 'Grass', 'Rabbit', 'Mushroom'], a: 1 },
+  { tag: 'Virginia Studies', q: 'Jamestown was built beside which river?', o: ['James River', 'Potomac River', 'York River', 'Rappahannock River'], a: 0 },
+  { tag: 'Civics & Economics', q: 'How many senators does each state have?', o: ['One', 'Four', 'Two', 'It depends on population'], a: 2 }
+];
+let qi = 0, num = 3; const body = $('#qBody'), bar = $('#qBar'), toast = $('#toast');
+function renderQ() { const q = Q[qi]; $('#qTag').textContent = q.tag; $('#qNum').textContent = `Question ${num} of 10`; body.innerHTML = `<h4>${q.q}</h4>` + q.o.map((o, i) => `<div class="opt"><em>${'ABCD'[i]}</em>${o}</div>`).join(''); }
+function cycle() {
+  setTimeout(() => { $$('.opt', body)[Q[qi].a].classList.add('ok'); toast.classList.add('show'); bar.style.width = (num * 10) + '%'; }, 1600);
+  setTimeout(() => { toast.classList.remove('show'); body.classList.add('swap'); }, 3400);
+  setTimeout(() => { qi = (qi + 1) % Q.length; num = num >= 9 ? 3 : num + 1; if (num === 3) bar.style.width = '30%'; renderQ(); body.classList.remove('swap'); cycle(); }, 3800);
+}
+renderQ(); if (!reduce) cycle(); else $$('.opt', body)[Q[0].a].classList.add('ok');
+</script>
+<script src="site.js"></script>
+</body>
+</html>

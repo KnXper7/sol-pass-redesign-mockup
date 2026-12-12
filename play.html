@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity – SOLpass</title>
+<meta name="theme-color" content="#415583">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Krona+One&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="SOLpass home"><b>S</b><b>O</b><b>L</b><span>pass</span></a>
+    <nav class="links" aria-label="Main"><span class="hl" aria-hidden="true"></span><a href="elementary.html" style="--c:var(--el)"><i style="background:var(--el)"></i>Elementary School</a><a href="middle.html" style="--c:var(--mi)"><i style="background:var(--mi)"></i>Middle School</a><a href="high.html" style="--c:var(--hi)"><i style="background:var(--hi)"></i>High School</a><a href="released.html">Released SOL Tests</a><a href="https://www.solpass.org/contact.php">Contact Us</a></nav>
+    <div class="actions"><a class="btn b-ghost" href="https://www.solpass.org/login/">Log In</a><a class="btn b-navy" href="https://www.solpass.org/subscribe.php">Subscribe</a></div>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    <div class="sheet"><a href="elementary.html" style="--c:var(--el)"><i style="background:var(--el)"></i>Elementary School</a><a href="middle.html" style="--c:var(--mi)"><i style="background:var(--mi)"></i>Middle School</a><a href="high.html" style="--c:var(--hi)"><i style="background:var(--hi)"></i>High School</a><a href="released.html">Released SOL Tests</a><a href="https://www.solpass.org/contact.php">Contact Us</a><a href="https://www.solpass.org/login/">Log In</a><a class="btn b-navy" href="https://www.solpass.org/subscribe.php">Subscribe</a></div>
+  </div>
+</header>
+<div class="wrap play" id="play">
+  <p class="crumbs" id="crumbs"></p>
+  <h1 id="title">Activity</h1>
+  <div class="player" id="player">
+    <div class="pbar"><span class="t" id="bar-t"></span>
+      <a class="pbtn hide-sm" id="open" target="_blank" rel="noopener">Open on SOLpass</a>
+      <button class="pbtn" id="fs">Full screen</button></div>
+    <div class="screen"><div><img id="icon" alt="" hidden><h2>Game will be here</h2><p id="sub"></p></div></div>
+  </div>
+  <div class="more" id="more"></div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <a class="logo" href="index.html"><b>S</b><b>O</b><b>L</b><span>pass</span></a>
+      <nav class="f-links" aria-label="Footer"><a href="elementary.html">Elementary School</a><a href="middle.html">Middle School</a><a href="high.html">High School</a><a href="released.html">Released SOL Tests</a><a href="https://www.solpass.org/subscribe.php">Subscribe</a><a href="https://www.solpass.org/contact.php">Contact Us</a></nav>
+    </div>
+    <div class="f-bot">
+      <span><strong>© 2025 SOLpass.org</strong> &nbsp;·&nbsp; <a href="https://www.solpass.org/tertiary/tos/">Terms of Service</a> &nbsp;·&nbsp; <a href="https://www.solpass.org/tertiary/tos/">Privacy Policy</a></span>
+      <span>Site design by Koundinya Namuduri</span>
+    </div>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), s = q.get('s'), i = +q.get('i');
+  const [data, meta] = await Promise.all(['data/content.json', 'data/subjects.json'].map(u => fetch(u).then(r => r.json())));
+  const topics = data[s] || [], m = meta[s] || {name: '', level: 'elementary'};
+  const lv = {elementary: ['Elementary School', 'var(--el)'], middle: ['Middle School', 'var(--mi)'], high: ['High School', 'var(--hi)']}[m.level];
+  let n = 0, hit, topic;
+  for (const tp of topics) for (const g of tp.groups) for (const it of g.items) { if (n++ === i) { hit = it; topic = tp; } }
+  const G = {"pdf": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M6 2h9l5 5v15H6z\"/><path d=\"M14 2v6h6M9 13h8M9 17h6\"/></svg>", "play": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 4.5v15l12-7.5z\"/></svg>"};
+  const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  document.querySelectorAll('.links a, .sheet a').forEach(a => { if (a.getAttribute('href') === m.level + '.html') a.setAttribute('aria-current', 'page'); });
+  document.getElementById('play').style.setProperty('--c', lv[1]);
+  if (!hit) { document.getElementById('title').textContent = 'Activity not found'; return; }
+  const sub = s === 'high' ? '' : ` › <a href="${s}.html">${esc(m.name)}</a>`;
+  document.getElementById('crumbs').innerHTML = `<a href="${m.level}.html">${lv[0]}</a>${sub} › ${esc(topic.t)}`;
+  document.getElementById('title').textContent = hit.t + (hit.type ? ' – ' + hit.type : '');
+  document.title = hit.t + ' – SOLpass';
+  document.getElementById('bar-t').textContent = hit.t;
+  document.getElementById('sub').textContent = [hit.type, topic.t].filter(Boolean).join(' · ');
+  document.getElementById('open').href = hit.url;
+  if (hit.icon) { const im = document.getElementById('icon'); im.src = hit.icon; im.hidden = false; }
+  const p = document.getElementById('player');
+  document.getElementById('fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : p.requestFullscreen();
+  // the rest of this topic
+  let k = 0; const cards = [];
+  for (const tp of topics) for (const g of tp.groups) for (const it of g.items) {
+    const idx = k++; if (tp !== topic || idx === i) continue;
+    const ext = it.kind !== 'play', href = ext ? it.url : `play.html?s=${s}&i=${idx}`;
+    const th = it.icon ? `<span class="thumb"><img src="${esc(it.icon)}" alt="" loading="lazy"></span>` : `<span class="thumb none">${it.kind === 'pdf' ? G.pdf : G.play}</span>`;
+    cards.push(`<a class="item" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${th}<span class="txt"><b>${esc(it.t)}</b>${it.type ? `<small>${esc(it.type)}</small>` : ''}</span>${ext ? `<span class="kind">${it.kind === 'pdf' ? 'PDF' : 'WEB'}</span>` : ''}</a>`);
+  }
+  if (cards.length) document.getElementById('more').innerHTML = `<h2>More in ${esc(topic.t)}</h2><div class="items">${cards.join('')}</div>`;
+})();
+</script>
+</body>
+</html>
